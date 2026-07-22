@@ -30,7 +30,7 @@ public class SecurityConfig {
                         //.anyRequest().authenticated()  // should be at the last position: show error
                         .requestMatchers(HttpMethod.GET, "/test2/{*var}").hasRole("MASTER") // not all matching endpoints are found: {*..} == **, not *
                         .requestMatchers(HttpMethod.GET, "/{*var}/test3").hasRole("GUEST") // not all matching endpoints are found: {*..} == **, not *
-                        //.requestMatchers(HttpMethod.GET, "/aaa/{*var}/test3").hasRole("USER") // show error! - ok
+                        .requestMatchers(HttpMethod.GET, "/aaa/{*var}/test3").hasRole("USER") // show error! - ok
                         .anyRequest().denyAll()
                 );
                // .formLogin(Customizer.withDefaults());
