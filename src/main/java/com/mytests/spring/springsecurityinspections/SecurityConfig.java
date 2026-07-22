@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -31,6 +32,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/test2/{*var}").hasRole("MASTER") // not all matching endpoints are found: {*..} == **, not *
                         .requestMatchers(HttpMethod.GET, "/{*var}/test3").hasRole("GUEST") // not all matching endpoints are found: {*..} == **, not *
                         .requestMatchers(HttpMethod.GET, "/aaa/{*var}/test3").hasRole("USER") // show error! - ok
+                        .requestMatchers(new RegexRequestMatcher("/regex/v[0-9]+/.*", "GET")).hasRole("USER")
                         .anyRequest().denyAll()
                 );
                // .formLogin(Customizer.withDefaults());
